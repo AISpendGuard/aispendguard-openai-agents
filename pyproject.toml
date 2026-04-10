@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aispendguard-openai-agents"
+version = "0.1.0"
+description = "AISpendGuard cost tracking for OpenAI Agents SDK"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = [
+    "aispendguard>=0.1",
+    "httpx>=0.25",
+]
+
+[project.optional-dependencies]
+agents = ["openai-agents>=0.1"]
+dev = [
+    "pytest>=7",
+    "pytest-asyncio>=0.21",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aispendguard_openai_agents"]
